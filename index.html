@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MC Moving — Reliable Local Movers</title>
+  <meta name="description" content="MC Moving — professional, reliable moving services. Get a custom quote today." />
+  <style>
+    /* Reset & base */
+    :root{
+      --accent:#1f7a5f;
+      --accent-2:#145c46;
+      --muted:#6b7280;
+      --bg:#f7faf7;
+      --card:#ffffff;
+      --radius:12px;
+      --glass: rgba(255,255,255,0.7);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#f2fbf6 0%, #f7faf7 100%);
+      color:#071124;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:var(--accent); text-decoration:none}
+    header{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45));
+      border-bottom:1px solid rgba(7,17,36,0.06);
+      padding:12px 18px;
+      display:flex; align-items:center; gap:16px; justify-content:space-between;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo {width:54px; height:54px; display:inline-block}
+    .site-title{font-weight:700; font-size:18px; color:#07202a}
+    nav{display:flex; gap:12px; align-items:center}
+    nav a{padding:8px 10px; border-radius:8px; font-weight:600; color: #0b2b24}
+    nav a.cta{background:var(--accent); color:white}
+    main{padding:28px; max-width:1100px; margin:0 auto;}
+    .hero{
+      display:grid; grid-template-columns:1fr; gap:22px;
+      align-items:center; margin:18px 0 28px;
+    }
+    @media(min-width:900px){ .hero{grid-template-columns:1fr 420px} }
+    .hero-card{
+      background:var(--card); border-radius:16px; padding:28px; box-shadow: 0 6px 20px rgba(7,17,36,0.06);
+    }
+    .kicker{display:inline-block; font-weight:700; color:var(--accent-2); background: linear-gradient(90deg, rgba(31,122,95,0.12), rgba(20,92,70,0.06)); padding:6px 10px; border-radius:999px; font-size:13px}
+    h1{margin:12px 0 6px; font-size:28px}
+    p.lead{color:var(--muted); margin:0 0 12px}
+    .features{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .feature{background:linear-gradient(180deg,#fff,#fbfffb); padding:10px 12px; border-radius:10px; border:1px solid rgba(7,17,36,0.04); font-weight:600}
+    .badge{font-size:13px; color:var(--muted)}
+    /* Quote form style */
+    .quote{
+      background: linear-gradient(180deg, rgba(31,122,95,0.05), rgba(31,122,95,0.02));
+      padding:18px; border-radius:14px; border:1px solid rgba(31,122,95,0.09);
+    }
+    form{display:grid; gap:10px}
+    label{font-size:13px; color:#0b2b24; font-weight:600}
+    input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+      padding:10px 12px; border-radius:10px; border:1px solid rgba(7,17,36,0.08); background:white; font-size:15px;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .row{display:grid; grid-template-columns:1fr; gap:10px}
+    @media(min-width:700px){ .row{grid-template-columns:1fr 1fr} }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; cursor:pointer; border:0; font-weight:700;
+    }
+    .btn-primary{background:var(--accent); color:white}
+    .btn-ghost{background:transparent; border:1px solid rgba(7,17,36,0.06)}
+    .contact-card{background:var(--card); padding:18px; border-radius:12px; box-shadow: 0 6px 18px rgba(7,17,36,0.04)}
+    footer{margin:28px 0 60px; text-align:center; color:var(--muted)}
+    .phone{font-weight:800; color:var(--accent-2)}
+    .small{font-size:13px; color:var(--muted)}
+    .success{background:#ecfdf3; border:1px solid #bbf7d0; padding:10px 12px; border-radius:8px; color:#065f46}
+    .error{background:#fff1f2; border:1px solid #fecaca; padding:10px 12px; border-radius:8px; color:#9f1239}
+    /* testimonial & service list */
+    .services{display:grid; gap:10px}
+    .service{background:var(--card); padding:14px; border-radius:10px; border:1px solid rgba(7,17,36,0.04)}
+    .muted-block{padding:12px; background:rgba(7,17,36,0.03); border-radius:10px; font-size:14px}
+    /* small utilities */
+    .tiny{font-size:13px}
+    .logo-sigil{display:inline-block; border-radius:10px; padding:6px;}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <!-- Inline SVG logo -->
+    <div class="logo" aria-hidden="true">
+      <!-- Simple moving truck icon + MC initials -->
+      <svg viewBox="0 0 120 120" width="54" height="54" class="logo-sigil" role="img" aria-label="MC Moving logo">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#1f7a5f"/>
+            <stop offset="1" stop-color="#145c46"/>
+          </linearGradient>
+        </defs>
+        <rect rx="20" ry="20" width="120" height="120" fill="url(#g1)"/>
+        <g transform="translate(10,18)" fill="#fff">
+          <!-- truck body -->
+          <rect x="6" y="20" width="68" height="26" rx="4" />
+          <!-- cab -->
+          <rect x="72" y="24" width="26" height="22" rx="3" />
+          <!-- wheels -->
+          <circle cx="30" cy="56" r="8" fill="#fff"/>
+          <circle cx="84" cy="56" r="8" fill="#fff"/>
+          <!-- MC letters -->
+          <text x="12" y="42" font-family="Inter, Arial" font-weight="700" font-size="16" fill="#145c46">MC</text>
+        </g>
+      </svg>
+    </div>
+
+    <div>
+      <div class="site-title">MC Moving</div>
+      <div class="tiny muted-block" style="margin-top:4px">Local • Reliable • Insured</div>
+    </div>
+  </div>
+
+  <nav aria-label="Main navigation">
+    <a href="#services">Services</a>
+    <a href="#quote" class="cta">Get a Quote</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-card">
+      <span class="kicker">Trusted movers — Ottawa & surrounding</span>
+      <h1>Move with confidence. Fast, careful, and local.</h1>
+      <p class="lead">MC Moving provides professional residential and commercial moving services in the Ottawa region. Full packing, furniture handling, and short-term storage options available.</p>
+
+      <div class="features" aria-hidden="true">
+        <div class="feature">Same-day estimates</div>
+        <div class="feature">Fully insured</div>
+        <div class="feature">Friendly, uniformed crew</div>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-top:16px; align-items:center;">
+        <a href="#quote" class="btn btn-primary" title="Get a Quote">Request a Quote</a>
+        <a href="tel:+16137254269" class="btn btn-ghost" title="Call MC Moving">Call (613) 725-4269</a>
+      </div>
+
+      <div style="margin-top:18px;" class="small">
+        <strong>Email:</strong> <a href="mailto:mcmoving11@gmail.com">mcmoving11@gmail.com</a><br>
+        <strong>Phone:</strong> <a class="phone" href="tel:+16137254269">(613) 725-4269</a>
+      </div>
+    </div>
+
+    <!-- Quote & contact panel -->
+    <aside class="quote">
+      <h3 style="margin:0 0 8px">Get a detailed quote</h3>
+      <p class="small" style="margin:0 0 12px">Fill in the form and we'll prepare a custom quote. Submitting will open your mail app with the quote pre-filled to send to <strong>mcmoving11@gmail.com</strong>.</p>
+
+      <div class="contact-card" role="region" aria-labelledby="quoteHeading">
+        <form id="quoteForm" onsubmit="return handleQuoteSubmit(event)" autocomplete="on" novalidate>
+          <div class="row">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="Your full name" required>
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="(613) 725-4269" value="6137254269" required>
+            </div>
+          </div>
+
+          <div>
+            <label for="email">Email (optional)</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com">
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="moveType">Move type</label>
+              <select id="moveType" name="moveType" required>
+                <option value="">Select...</option>
+                <option>Residential — apartment</option>
+                <option>Residential — house</option>
+                <option>Commercial / Office</option>
+                <option>Single item or piano</option>
+                <option>Storage pickup / delivery</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="size">Estimated size</label>
+              <select id="size" name="size" required>
+                <option value="">Select...</option>
+                <option>Studio / 1 bedroom</option>
+                <option>2-3 bedrooms</option>
+                <option>4+ bedrooms</option>
+                <option>Small office</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="date">Preferred moving date</label>
+            <input id="date" name="date" type="text" placeholder="e.g. June 12, 2026">
+            <div class="tiny" style="margin-top:6px">If date is flexible, write "Flexible".</div>
+          </div>
+
+          <div>
+            <label for="details">Pickup address & details</label>
+            <textarea id="details" name="details" placeholder="Include building floor, elevator access, parking, large items, stairs, any fragile items..." required></textarea>
+          </div>
+
+          <div>
+            <label for="destination">Destination address (or city)</label>
+            <input id="destination" name="destination" type="text" placeholder="Destination address or city" required>
+          </div>
+
+          <div style="display:flex; gap:8px; align-items:center; margin-top:6px">
+            <button type="submit" class="btn btn-primary">Compose Quote Email</button>
+            <button type="button" class="btn btn-ghost" onclick="fillSample()">Sample</button>
+          </div>
+
+          <div id="result" style="margin-top:10px"></div>
+        </form>
+      </div>
+    </aside>
+  </section>
+
+  <section id="services">
+    <h2>Services we offer</h2>
+    <div class="services" style="margin-top:12px">
+      <div class="service">
+        <strong>Local moves</strong>
+        <div class="tiny muted-block" style="margin-top:8px">Quick, careful moves inside Ottawa and nearby towns. Hourly or flat-rate options.</div>
+      </div>
+      <div class="service">
+        <strong>Long-distance coordination</strong>
+        <div class="tiny muted-block" style="margin-top:8px">We coordinate longer moves and trusted partners for safe transit.</div>
+      </div>
+      <div class="service">
+        <strong>Packing & unpacking</strong>
+        <div class="tiny muted-block" style="margin-top:8px">Professional packing available for fragile and high-value items.</div>
+      </div>
+      <div class="service">
+        <strong>Storage pickup/delivery</strong>
+        <div class="tiny muted-block" style="margin-top:8px">Pickup and delivery to short-term storage facilities.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="margin-top:20px">
+    <h2>About MC Moving</h2>
+    <div class="muted-block" style="margin-top:8px">
+      MC Moving is a locally owned moving crew focused on reliability, safety, and exceptional service. All staff are trained in proper lifting and packing techniques. Fully insured for peace of mind.
+    </div>
+  </section>
+
+  <section id="contact" style="margin-top:20px">
+    <h2>Contact</h2>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px">
+      <div class="contact-card" style="flex:1; min-width:240px">
+        <strong>Phone</strong>
+        <div style="margin-top:6px"><a class="phone" href="tel:+16137254269">(613) 725-4269</a></div>
+        <div class="small" style="margin-top:8px">Available 8am–7pm local time</div>
+      </div>
+
+      <div class="contact-card" style="flex:1; min-width:240px">
+        <strong>Email</strong>
+        <div style="margin-top:6px"><a href="mailto:mcmoving11@gmail.com">mcmoving11@gmail.com</a></div>
+        <div class="small" style="margin-top:8px">General inquiries and booking</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="margin-top:6px" class="small">© MC Moving — All rights reserved</div>
+  </footer>
+</main>
+
+<script>
+  // Helper: simple form validation and mailto composition
+  function safeText(s){
+    return String(s||'').replace(/\r?\n/g, '%0D%0A').replace(/"/g, "'");
+  }
+
+  function handleQuoteSubmit(e){
+    e.preventDefault();
+    const form = e.target;
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const email = form.email.value.trim();
+    const moveType = form.moveType.value;
+    const size = form.size.value;
+    const date = form.date.value.trim();
+    const details = form.details.value.trim();
+    const destination = form.destination.value.trim();
+
+    // basic validation
+    let missing = [];
+    if(!name) missing.push("Full name");
+    if(!phone) missing.push("Phone");
+    if(!moveType) missing.push("Move type");
+    if(!size) missing.push("Estimated size");
+    if(!details) missing.push("Pickup details");
+    if(!destination) missing.push("Destination");
+
+    const resultEl = document.getElementById('result');
+    resultEl.innerHTML = '';
+    if(missing.length){
+      resultEl.innerHTML = '<div class="error">Please complete: ' + missing.join(', ') + '</div>';
+      return false;
+    }
+
+    // Compose email subject/body
+    const to = "mcmoving11@gmail.com";
+    const subject = "Quote request — MC Moving: " + (name || 'Unnamed');
+    let body = "";
+    body += "Name: " + safeText(name) + "%0D%0A";
+    body += "Phone: " + safeText(phone) + "%0D%0A";
+    if(email) body += "Email: " + safeText(email) + "%0D%0A";
+    body += "Move type: " + safeText(moveType) + "%0D%0A";
+    body += "Estimated size: " + safeText(size) + "%0D%0A";
+    if(date) body += "Preferred moving date: " + safeText(date) + "%0D%0A";
+    body += "Pickup details: " + safeText(details) + "%0D%0A";
+    body += "Destination: " + safeText(destination) + "%0D%0A%0D%0A";
+    body += "Please reply with availability, estimated cost, and any questions.";
+    // Create mailto
+    const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+    // Attempt to open mail client
+    // Some browsers may block window.open mailto — using location.href is broadly supported.
+    window.location.href = mailto;
+
+    // Inform user about what happened
+    resultEl.innerHTML = '<div class="success">A new email should open in your mail app addressed to <strong>mcmoving11@gmail.com</strong>. If nothing happens, copy & paste this address and the quote content into your email client.</div>';
+
+    return false;
+  }
+
+  // Optional: fill the form with sample content to speed testing
+  function fillSample(){
+    const f = document.getElementById('quoteForm');
+    f.name.value = "Jane Doe";
+    f.phone.value = "6137254269";
+    f.email.value = "jane@example.com";
+    f.moveType.value = "Residential — house";
+    f.size.value = "2-3 bedrooms";
+    f.date.value = "June 12, 2026";
+    f.details.value = "Pickup: 2nd floor, no elevator. Sofa, bed (queen), dining table, 30 boxes. Street parking available.";
+    f.destination.value = "123 New St, Ottawa, ON — 1st floor, elevator available";
+    document.getElementById('result').innerHTML = '<div class="tiny">Sample filled — press <strong>Compose Quote Email</strong> to open your mail app.</div>';
+  }
+
+  // Accessibility: focus outline for keyboard users
+  (function(){
+    document.addEventListener('keydown', function onFirstTab(e){
+      if(e.key === 'Tab'){
+        document.documentElement.classList.add('using-keyboard');
+        document.removeEventListener('keydown', onFirstTab);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
